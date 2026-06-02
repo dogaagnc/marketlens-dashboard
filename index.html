@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketLens Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="logo">MarketLens</div>
+      <div class="nav-actions">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#insights">Insights</a>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <div>
+        <p class="tag">Portfolio Project • E-Commerce & Digital Marketing</p>
+        <h1>Campaign Performance Dashboard</h1>
+        <p class="subtitle">
+          Track campaign performance, compare marketing channels and calculate
+          important KPIs such as ROI, CPA and conversion rate.
+        </p>
+        <div class="hero-buttons">
+          <a href="#dashboard" class="button">Open Dashboard</a>
+          <a href="#insights" class="button ghost">View Insights</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <p class="card-label">Total ROI</p>
+        <h2 id="heroRoi">0%</h2>
+        <span>Calculated from campaign revenue and cost</span>
+      </div>
+    </section>
+  </header>
+
+  <main id="dashboard" class="container">
+    <section class="stats-grid">
+      <div class="stat">
+        <p>Total Revenue</p>
+        <h2 id="totalRevenue">$0</h2>
+      </div>
+      <div class="stat">
+        <p>Total Cost</p>
+        <h2 id="totalCost">$0</h2>
+      </div>
+      <div class="stat">
+        <p>Average Conversion</p>
+        <h2 id="avgConversion">0%</h2>
+      </div>
+      <div class="stat">
+        <p>Average CPA</p>
+        <h2 id="avgCpa">$0</h2>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <div>
+          <h2>Add New Campaign</h2>
+          <p class="muted">Enter campaign data and the dashboard will calculate marketing KPIs.</p>
+        </div>
+
+        <form id="campaignForm" class="form">
+          <label>
+            Campaign Name
+            <input type="text" id="name" placeholder="Example: TikTok Ads" required />
+          </label>
+          <label>
+            Visitors
+            <input type="number" id="visitors" placeholder="2500" min="1" required />
+          </label>
+          <label>
+            Conversions
+            <input type="number" id="conversions" placeholder="130" min="0" required />
+          </label>
+          <label>
+            Cost ($)
+            <input type="number" id="cost" placeholder="600" min="0" required />
+          </label>
+          <label>
+            Revenue ($)
+            <input type="number" id="revenue" placeholder="1800" min="0" required />
+          </label>
+          <button type="submit">Add Campaign</button>
+        </form>
+      </div>
+
+      <aside class="panel insight-card" id="insights">
+        <h2>Smart Insight</h2>
+        <p id="smartInsight" class="insight-text">Add campaigns to see insights.</p>
+        <div class="mini-list">
+          <div><span>Best ROI</span><strong id="bestCampaign">-</strong></div>
+          <div><span>Highest Revenue</span><strong id="topRevenueCampaign">-</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="table-header">
+        <div>
+          <h2>ROI Comparison</h2>
+          <p class="muted">The chart compares campaign return on investment.</p>
+        </div>
+      </div>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="table-header">
+        <div>
+          <h2>Campaign Results</h2>
+          <p class="muted">ROI, CPA and conversion rate are calculated automatically.</p>
+        </div>
+        <div class="button-group">
+          <button id="exportBtn" class="secondary">Export CSV</button>
+          <button id="resetBtn" class="secondary">Reset Demo Data</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Visitors</th>
+              <th>Conversions</th>
+              <th>Cost</th>
+              <th>Revenue</th>
+              <th>Conv. Rate</th>
+              <th>CPA</th>
+              <th>ROI</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="campaignTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Duygu • HTML, CSS, JavaScript • Internship Portfolio Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
